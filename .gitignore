@@ -1,0 +1,12 @@
+.idea/
+.vscode/
+*.swp
+db_data/
+.DS_Store
+Thumbs.db
+src/public/uploads/*
+!src/public/uploads/.gitkeep
+uploads/*
+!uploads/.gitkeep
+*.log
+vendor/
