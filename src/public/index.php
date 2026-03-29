@@ -18,5 +18,8 @@ $router->add('POST', '/login', 'AuthController@login');
 $router->add('GET', '/register', 'AuthController@showRegister');
 $router->add('POST', '/register', 'AuthController@register');
 $router->add('GET', '/logout', 'AuthController@logout');
+$router->add('POST', '/api/messages/send', 'ChatController@sendMessage');
+$router->add('GET', '/api/messages/get', 'ChatController@getMessages');
+$router->add('POST', '/api/presence/update', 'UserController@updatePresence');
 
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);

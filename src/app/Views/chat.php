@@ -31,5 +31,6 @@
         </div>
     </div>
 </div>
+<script src="/js/chat.js"></script>
 </body>
 </html>
