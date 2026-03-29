@@ -14,6 +14,9 @@ services:
     depends_on:
       - db
     restart: always
+    # Ця команда змінює налаштування Apache, щоб він шукав точку входу в папці public
+    command: >
+      sh -c "sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available/000-default.conf && apache2-foreground"
 
   db:
     image: mysql:8.0
