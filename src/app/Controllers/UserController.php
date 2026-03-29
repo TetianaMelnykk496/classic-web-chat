@@ -1,19 +1,18 @@
 <?php
 namespace App\Controllers;
-
 use App\Core\Database;
 
 class UserController {
-    public function updatePresence() {
+    public function deleteAccount() {
         session_start();
-        if (!isset($_SESSION['user_id'])) return;
-
-        $data = json_decode(file_get_contents('php://input'), true);
-        $status = $data['status'] ?? 'online';
         $userId = $_SESSION['user_id'];
-
         $db = Database::getInstance()->getConnection();
-        $stmt = $db->prepare("UPDATE users SET status = ?, last_activity = NOW() WHERE id = ?");
-        $stmt->execute([$status, $userId]);
+
+        // Видаляємо кімнати власника (автоматично видалить повідомлення через CASCADE у БД)
+        $db->prepare("DELETE FROM rooms WHERE owner_id = ?")->execute([$userId]);
+        $db->prepare("DELETE FROM users WHERE id = ?")->execute([$userId]);
+
+        session_destroy();
+        header('Location: /register');
     }
 }
